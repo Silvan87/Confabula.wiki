@@ -1,0 +1,9 @@
+## Introduzione e requisiti
+
+Le indicazioni e le riflessioni qui presenti sono destinate ad utenti che già conoscono bene JavaScript, provengono dall'esperienza personale di un autodidatta e non è detto che siano raccomandabili. Però, sono uno spunto di riflessione comunque importante.
+
+## Gli oggetti in JavaScript
+
+In JavaScript tutto è un oggetto, ovvero qualcosa con proprietà a cui sono associati dei valori. Questi valori possono essere funzioni (in tal caso la proprietà viene chiamata metodo) o altri oggetti. La struttura associativa "chiave: valore" è quella del dizionario: per ogni vocabolo c'è associato qualcosa. È preferibile usare il termine oggetto, pensando concettualmente a proprietà e metodi, piuttosto che usare il termine dizionario o array associativo; infatti esistono array semplici (non associativi) che hanno proprietà non utilizzabili per l'array associativo (come per esempio la proprietà length) ed è meglio fare una distinzione concettuale più radicale tra le due entità: array (liste di valori) e oggetti (con proprietà e metodi).
+
+Gli oggetti consentono di fare ordine mentale e svolgono anche la funzione di namespace. Infatti, usando il nome dell'oggetto Storia troveremo dentro tutte le proprietà che la riguardano. Purtroppo, non è possibile in JavaScript creare namespace personalizzati che attingono da più oggetti e c'è il rischio di dover scrivere spesso nomi con proprietà lunghi o comunque ripetuti. Per ovviare a questo problema occorre accettare un compromesso tra scelta degli oggetti per fare ordine mentale e comodità dei namespace che di fatto verranno a crearsi.
