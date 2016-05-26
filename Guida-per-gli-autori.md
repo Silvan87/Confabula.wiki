@@ -54,13 +54,13 @@ Imposta il titolo della storia che comparirà nella scheda del browser su cui la
 
 Siccome le istruzioni contengono spesso degli argomenti testuali dentro doppie virgolette, la doppia virgoletta se usata dentro i testi interromperà il testo. Potete evitare di usarla oppure la dovete far precedere da un carattere speciale: la barra \ . Esempio: "Voglio usare queste \" che sono le virgolette", così non comparirà la barra, ma solo le virgolette, senza che il testo sia spezzato. Questo vale per tutte le istruzioni a seguire.
 
-##### testo("Sei in giardino ed è notte.<br />Puoi vedere: la luna.");
+##### testo("Sei in giardino ed è notte.&lt;br /&gt;Puoi vedere: la luna.");
 
-Il comando testo è vietato nelle istruzioni generali. Serve per far comparire il testo della scena in cui il giocatore giunge. È possibile usare il comando più volte per creare più paragrafi. Se volete andare a capo in modo semplice potete usare il tag html <br /> (break). Quando si descrive una scena, si possono nominare molti oggetti, ma è difficile creare una vera interazione con tutti quelli nominati. Quindi si usa specificare ciò che uno "può vedere" nel senso che ci può interagire. Questa è una scelta dell'autore, si potrebbe anche evitare la tecnica del "Puoi vedere", ma attenzione alla giocabilità.
+Il comando testo è vietato nelle istruzioni generali. Serve per far comparire il testo della scena in cui il giocatore giunge. È possibile usare il comando più volte per creare più paragrafi. Se volete andare a capo in modo semplice potete usare il tag html &lt;br /&gt; (break). Quando si descrive una scena, si possono nominare molti oggetti, ma è difficile creare una vera interazione con tutti quelli nominati. Quindi si usa specificare ciò che uno "può vedere" nel senso che ci può interagire. Questa è una scelta dell'autore, si potrebbe anche evitare la tecnica del "Puoi vedere", ma attenzione alla giocabilità.
 
 Quasi tutti i comandi, consentono di inserire, separati da virgole, più dettagli. Per esempio, per il comando 'testo' esiste la possibilità di scrivere: testo("Benvenuto nel castello misterioso!", "centrato"); Come potete vedere, in seconda posizione (dopo la virgola) è stato aggiunto un altro dettaglio ed occorre imparare il significato di questi dettagli aggiuntivi. In questo caso, si poteva scrivere "giustificato" o "centrato" o "destra" o "sinistra" per dare l'allineamento desiderato al testo.
 
-Infine, per chi conosce HTML, considerate che quasi sempre potete usare HTML, quindi mettere in grassetto delle parole, dargli un colore personalizzate o altri effetti più sofisticati se usate una classe e la definite in 'stile.css'. Esempio: "Questo testo contiene il <strong>grassetto</strong> e il <em>corsivo</em> e una parola colorata di <span style="colore:#f00;">rosso</span>, grazie ad HTML."
+Infine, per chi conosce HTML, considerate che quasi sempre potete usare HTML, quindi mettere in grassetto delle parole, dargli un colore personalizzate o altri effetti più sofisticati se usate una classe e la definite in 'stile.css'. Esempio: "Questo testo contiene il &lt;strong&gt;grassetto&lt;/strong&gt; e il &lt;em&gt;corsivo&lt;/em&gt; e una parola colorata di &lt;span style="colore:#f00;"&gt;rosso&lt;/span&gt;, grazie ad HTML."
 
 ##### intermezzo("Attendi qualche momento che gli occhi si abituino all'oscurità...");
 
@@ -132,7 +132,7 @@ rispondi("esamino la borsa", "In una tasca laterale trovi dei gioielli.")
 
 Se vogliamo applicare le stesse condizioni a molte istruzioni, esiste la possibilità di definire un blocco. Esempio:
 
-condizioni("leva abbassata", per => {
+condizioni("leva abbassata", per =&gt; {
 	rispondi("esamino la leva", "La leva è stata premuta fino in fondo e si è accesa una spia rossa.");
 	nMosseRispondi(4, "Senti dei passi, forse un guardiano sta arrivando...", 0);
 	nMosseVai(6, 12, 0);
@@ -141,7 +141,7 @@ condizioni("leva abbassata", per => {
 	rispondi("apro la porta", "La porta è chiusa e non ha serrature, ma lateralmente è presente un tastierino numerico.")
 });
 
-Come è possibile vedere, il comando 'condizioni' può essere usato dentro un blocco condizioni. Si può usare lo stile riga singola o lo stile blocco. Questa caratteristica è detta nidificazione del comando ed è supportata. Occorre imparare bene la sintassi del blocco delle condizioni. Come sempre si mette una virgola per specificare che segue la seconda posizione, poi si scrivere 'per' (nel senso di "condizioni per il seguente blocco"), si usa una freccia '=>' e dentro parentesi graffe si deve scrivere l'elenco delle istruzioni a cui vogliamo applicare la condizione. Infine, dovremo chiudere il comando 'condizioni' con la solita parentesi tonda e il punto e virgola ');'. Può apparire un po' insolito, ma una volta imparato non ci sono altri aspetti inusuali per la sintassi.
+Come è possibile vedere, il comando 'condizioni' può essere usato dentro un blocco condizioni. Si può usare lo stile riga singola o lo stile blocco. Questa caratteristica è detta nidificazione del comando ed è supportata. Occorre imparare bene la sintassi del blocco delle condizioni. Come sempre si mette una virgola per specificare che segue la seconda posizione, poi si scrivere 'per' (nel senso di "condizioni per il seguente blocco"), si usa una freccia '=&gt;' e dentro parentesi graffe si deve scrivere l'elenco delle istruzioni a cui vogliamo applicare la condizione. Infine, dovremo chiudere il comando 'condizioni' con la solita parentesi tonda e il punto e virgola ');'. Può apparire un po' insolito, ma una volta imparato non ci sono altri aspetti inusuali per la sintassi.
 
 Le condizioni si possono applicare ai comandi: testo(); intermezzo(); immagine(); audio(); variabili(); oggetti(); rispondi(); uscita(); rispondiVai(); nMosseVai(); nMosseRispondi();
 
@@ -153,7 +153,7 @@ condizioni("la chiave@cassetto");
 	rispondi("prendo la chiave", "Hai preso la chiave.");
 	_oggetti("la chiave@inventario+#la chiave@cassetto");
 
-Notare che il comando 'condizioni', usato senza blocco (per => {}), si applica alla singola riga successiva, ma siccome la riga ancora seguente è una funzione che si aggancia (_oggetti) a quella di prima (rispondi), di fatto le condizioni coinvolgono 2 righe. Il senso delle tre righe di istruzioni è questo: se la chiave è nel cassetto e l'utente scrive "prendo la chiave" allora risponde che la chiave è stata presa, crea la chiave nell'inventario e la cancella dal cassetto.
+Notare che il comando 'condizioni', usato senza blocco (per =&gt; {}), si applica alla singola riga successiva, ma siccome la riga ancora seguente è una funzione che si aggancia (_oggetti) a quella di prima (rispondi), di fatto le condizioni coinvolgono 2 righe. Il senso delle tre righe di istruzioni è questo: se la chiave è nel cassetto e l'utente scrive "prendo la chiave" allora risponde che la chiave è stata presa, crea la chiave nell'inventario e la cancella dal cassetto.
 
 ##### _variabili("#porta chiusa+allarme attivo");
 
@@ -198,3 +198,4 @@ Sono presenti anche delle risposte nel caso in cui il giocatore usa un singolo p
 ## Conclusione e consigli
 
 I comandi qui descritti non sono tutti, ma sono quelli più importanti. Ci sono alcune istruzioni ancora non pienamente funzionanti su cui si sta lavorando. È molto utile guardare avventure testuali già scritte ed anche giocarle, serve inoltre far pratica per acquisire padronanza con questi comandi e scoprire quante cose si possono fare sfruttando le loro combinazioni e le reciproche influenze. Purtroppo, servono anche nuovi automatismi per semplificare la scrittura del codice e l'ideale sarebbe arrivare ad un editor grafico che guidi l'autore nella produzione di 'scene.js'. Intanto è già possibile fare molto con la versione attuale.
+
