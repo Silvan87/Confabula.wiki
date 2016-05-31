@@ -54,6 +54,26 @@ Imposta il titolo della storia che comparirà nella scheda del browser su cui la
 
 Siccome le istruzioni contengono spesso degli argomenti testuali dentro doppie virgolette, la doppia virgoletta se usata dentro i testi interromperà il testo. Potete evitare di usarla oppure la dovete far precedere da un carattere speciale: la barra \ . Esempio: "Voglio usare queste \" che sono le virgolette", così non comparirà la barra, ma solo le virgolette, senza che il testo sia spezzato. Questo vale per tutte le istruzioni a seguire.
 
+##### coloreSfondo("#400");
+
+I comandi dedicati ai colori o allo stile in generale non si usano mai nelle istruzioni generali. Lo stile predefinito si modifica sul file 'stile.css'. Quindi, questo e i seguenti comandi sullo stile si usano nelle scene specifiche e sovrascrivono temporaneamente lo stile predefinito. Passando alla prossima scena si ripresenterà lo stile predefinito. Il 'coloreSfondo' imposta il colore dello sfondo con la notazione esadecimale prima spiegata.
+
+##### coloreTesto("#fff", "#808080");
+
+Il 'coloreTesto' può limitarsi a passare il primo colore oppure passare due colori. Il primo è il colore del testo ordinario, mentre il secondo è il colore del testo inviato dal giocatore di cui rimane traccia per capire cosa è stato detto.
+
+##### coloreScelte("#cc0", "#ff0");
+
+Il 'coloreScelte' può inviare anch'esso un solo colore, ma di norma si specificano tutti e due. Il primo colore riguarda il colore delle scelte selezionabili (i punti cardinali sono considerati scelte selezionabili), il secondo colore riguarda la scelta su cui si passa sopra con il puntatore, quindi la scelta selezionata. 
+
+##### coloreErrore("#f00");
+
+Il 'coloreErrore' riguarda il colore della scritta che compare "Prova qualcos'altro...", quando l'input inserito dal giocatore non corrisponde a nulla di valido.
+
+##### carattereTesto("Arial", 18, "giustificato");
+
+Il 'carattereTesto' imposta in prima posizione il tipo di font o carattere del testo; in seconda posizione, specificando solo un numero senza virgolette, la grandezza in pixel del carattere usato; la terza posizione serve per specificare l'allineamento ed è valido: "giustificato", "centrato", "destra", "sinistra".
+
 ##### testo("Sei in giardino ed è notte.&lt;br /&gt;Puoi vedere: la luna.");
 
 Il comando testo è vietato nelle istruzioni generali. Serve per far comparire il testo della scena in cui il giocatore giunge. È possibile usare il comando più volte per creare più paragrafi. Se volete andare a capo in modo semplice potete usare il tag html &lt;br /&gt; (break). Quando si descrive una scena, si possono nominare molti oggetti, ma è difficile creare una vera interazione con tutti quelli nominati. Quindi si usa specificare ciò che uno "può vedere" nel senso che ci può interagire. Questa è una scelta dell'autore, si potrebbe anche evitare la tecnica del "Puoi vedere", ma attenzione alla giocabilità.
