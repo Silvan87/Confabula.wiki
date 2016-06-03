@@ -1,6 +1,6 @@
 ## Requisiti
 
-Gli autori di avventure testuali che intendono utilizzare Confabula è sufficiente che imparino i comandi descritti in questa guida. Non è necessario conoscere JavaScript e, per quanto possa tornare utile, nemmeno HTML e CSS sono requisiti necessari. Attualmente non esiste un editor grafico per scrivere le storie interattive e quindi occorre lavorare con un editor di testo che colori il codice. Potete usare il vostro editor preferito o in alternativa utilizzare Notepad2-mod: http://xhmikosr.io/notepad2-mod/ con le impostazioni e i colori personalizzati salvati nel file 'notepad2.ini' reperibile sotto la cartella 'strumenti'.
+Gli autori di avventure testuali che intendono utilizzare Confabula è sufficiente che imparino i comandi descritti in questa guida. Non è necessario conoscere JavaScript e, per quanto possa tornare utile, nemmeno HTML e CSS sono requisiti necessari. Attualmente non esiste un editor grafico per scrivere le storie interattive e quindi occorre lavorare con un editor di testo che colori il codice. Potete usare il vostro editor preferito o in alternativa utilizzare [Notepad2-mod](http://xhmikosr.io/notepad2-mod/): con le impostazioni e i colori personalizzati salvati nel file '[notepad2.ini](https://github.com/Druido87/Confabula/blob/master/strumenti/Notepad2.ini)'.
 
 ## Come iniziare
 
